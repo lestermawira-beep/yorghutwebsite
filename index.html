@@ -2,392 +2,149 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Yogurt Orders (Admin with Password)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yogurt Orders</title>
 <style>
-  :root{
-    --pink:#ff99cc;
-    --lightpink:#ffb6c1;
-    --lightblue:#99ccff;
-    --bg:#f8faff;
-  }
-  body { font-family: Arial, Helvetica, sans-serif; margin:0; background:var(--bg); color:#222; }
-  header { background: linear-gradient(90deg,var(--pink),var(--lightblue)); color:#fff; padding:18px; text-align:center; }
-  header img{ width:100%; border-radius:12px; margin-top:10px; object-fit:cover; max-height:160px; }
-  .container{ max-width:920px; margin:18px auto; padding:12px; }
-  .row{ display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; }
-  .card{ background:#fff; border-radius:12px; padding:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
-  .product{ border-radius:12px; padding:12px; margin-bottom:12px; }
-  .product img{ width:100%; border-radius:10px; margin-bottom:8px; display:block; max-height:180px; object-fit:cover; }
-  .product.strawberry{ background:var(--lightpink); border:2px solid #ff99cc; }
-  .product.vanilla{ background:#fff; border:2px solid #ddd; }
-  h1,h2,h3{ margin:6px 0; }
-  select,input,textarea{ width:100%; padding:8px; margin-top:8px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; }
-  button{ cursor:pointer; border-radius:8px; padding:10px; border:0; font-weight:600; }
-  .btn-pink{ background:var(--pink); color:#fff; }
-  .btn-blue{ background:var(--lightblue); color:#fff; }
-  #cart{ background:#e9f6ff; border-radius:12px; padding:12px; }
-  #checkout{ background:#fff0f7; border-radius:12px; padding:12px; margin-top:12px; }
-  ul{ padding-left:0; list-style:none; margin:0; }
-  li{ margin-bottom:8px; }
-  .muted{ color:#666; font-size:0.9rem; }
-  .flex-between{ display:flex; justify-content:space-between; align-items:center; }
-  .admin-bar{ display:flex; gap:8px; align-items:center; margin-top:14px; flex-wrap:wrap; }
-  table{ width:100%; border-collapse:collapse; margin-top:10px; font-size:0.95rem; }
-  th,td{ border:1px solid #eee; padding:8px; text-align:left; vertical-align:top; }
-  th{ background:#fafafa; }
-  .small{ padding:6px 8px; font-size:0.9rem; border-radius:6px; }
-  @media(max-width:900px){ .row{ flex-direction:column; } .admin-bar{ flex-direction:column; align-items:flex-start; } }
+  :root{--pink:#ff99cc;--lightpink:#ffb6c1;--lightblue:#99ccff;--bg:#f8faff;}
+  body{font-family:Arial, sans-serif;margin:0;background:var(--bg);color:#222;}
+  header{background:linear-gradient(90deg,var(--pink),var(--lightblue));color:#fff;padding:18px;text-align:center;}
+  header img{width:100%;border-radius:12px;margin-top:10px;object-fit:cover;max-height:160px;}
+  .container{max-width:920px;margin:18px auto;padding:12px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .product{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;}
+  .product img{width:100%;border-radius:10px;margin-bottom:8px;display:block;max-height:180px;object-fit:cover;}
+  .product.strawberry{background:var(--lightpink);border:2px solid #ff99cc;}
+  .product.vanilla{background:#fff;border:2px solid #ddd;}
+  select,input,button{width:100%;padding:8px;margin-top:8px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;}
+  button{cursor:pointer;border:0;font-weight:600;}
+  .btn-pink{background:var(--pink);color:#fff;}
+  .btn-blue{background:var(--lightblue);color:#fff;}
+  #cart{background:#e9f6ff;border-radius:12px;padding:12px;margin-top:14px;}
+  footer{text-align:center;padding:14px;margin-top:18px;background:var(--pink);color:#fff;}
 </style>
 </head>
 <body>
 
 <header>
   <h1>Yogurt Orders</h1>
-  <p style="margin:0.25rem 0;">Users order on-site → you receive order on WhatsApp & a local record is saved for admin.</p>
+  <p>Users order on-site → sent to WhatsApp & backend</p>
   <img src="pouring1.jpg" alt="Yogurt Pouring">
 </header>
 
 <div class="container">
 
-  <div class="card">
-    <h2>Choose Your Yogurt</h2>
-    <div class="row" style="gap:14px;">
-      <div style="flex:1; min-width:260px;">
-        <div class="product strawberry">
-          <h3>Strawberry</h3>
-          <img src="strawberry.jpg" alt="Strawberry Yogurt">
-          <select id="strawberry-size" aria-label="Strawberry size">
-            <option value="40">Small - Ksh 40</option>
-            <option value="60">Large - Ksh 60</option>
-          </select>
-          <button class="btn-pink" style="margin-top:10px; width:100%;" onclick="addToCart('Strawberry', parseInt(document.getElementById('strawberry-size').value), document.getElementById('strawberry-size').selectedOptions[0].text)">Add to Cart</button>
-        </div>
-      </div>
-
-      <div style="flex:1; min-width:260px;">
-        <div class="product vanilla">
-          <h3>Vanilla</h3>
-          <img src="vanilla.jpg" alt="Vanilla Yogurt">
-          <select id="vanilla-size" aria-label="Vanilla size">
-            <option value="40">Small - Ksh 40</option>
-            <option value="60">Large - Ksh 60</option>
-          </select>
-          <button class="btn-pink" style="margin-top:10px; width:100%;" onclick="addToCart('Vanilla', parseInt(document.getElementById('vanilla-size').value), document.getElementById('vanilla-size').selectedOptions[0].text)">Add to Cart</button>
-        </div>
+  <div class="row" style="gap:14px;">
+    <div style="flex:1; min-width:260px;">
+      <div class="product strawberry">
+        <h3>Strawberry</h3>
+        <img src="strawberry.jpg" alt="Strawberry Yogurt">
+        <select id="strawberry-size">
+          <option value="40">Small - Ksh 40</option>
+          <option value="60">Large - Ksh 60</option>
+        </select>
+        <button class="btn-pink" onclick="addToCart('Strawberry', parseInt(document.getElementById('strawberry-size').value), document.getElementById('strawberry-size').selectedOptions[0].text)">Add to Cart</button>
       </div>
     </div>
 
-    <img src="pouring2.jpg" alt="Yogurt Pouring" style="width:100%; border-radius:10px; margin-top:12px;">
-  </div>
-
-  <div class="row" style="margin-top:14px;">
-    <div style="flex:1; min-width:300px;">
-      <div id="cart" class="card">
-        <div class="flex-between"><strong>Your Cart</strong> <span class="muted" id="itemCount">0 items</span></div>
-        <ul id="cart-items" style="margin-top:10px;"><li class="muted">No items yet.</li></ul>
-        <div class="flex-between" style="margin-top:10px;"><strong>Total:</strong> <strong>Ksh <span id="total">0</span></strong></div>
+    <div style="flex:1; min-width:260px;">
+      <div class="product vanilla">
+        <h3>Vanilla</h3>
+        <img src="vanilla.jpg" alt="Vanilla Yogurt">
+        <select id="vanilla-size">
+          <option value="40">Small - Ksh 40</option>
+          <option value="60">Large - Ksh 60</option>
+        </select>
+        <button class="btn-pink" onclick="addToCart('Vanilla', parseInt(document.getElementById('vanilla-size').value), document.getElementById('vanilla-size').selectedOptions[0].text)">Add to Cart</button>
       </div>
-    </div>
-
-    <div style="width:380px; min-width:260px;">
-      <div id="checkout" class="card">
-        <h3>Checkout</h3>
-        <label class="muted">Name</label>
-        <input type="text" id="name" placeholder="Your name">
-        <label class="muted">Phone (WhatsApp number)</label>
-        <input type="tel" id="phone" placeholder="e.g. 07XXXXXXXX (or 2547XXXXXXXX)">
-        <label class="muted">Location / Address</label>
-        <input type="text" id="location" placeholder="Pickup or delivery address / GPS">
-        <div style="margin-top:10px;">
-          <button id="placeOrderBtn" class="btn-blue" style="width:100%;">Place Order (send to WhatsApp)</button>
-        </div>
-        <div class="muted" style="margin-top:8px; font-size:0.85rem;">Orders are sent to your WhatsApp (owner) and saved locally for admin.</div>
-      </div>
-
-      <!-- Admin controls -->
-      <div class="card" style="margin-top:12px;">
-        <div class="flex-between">
-          <strong>Admin</strong>
-          <div class="muted">Local orders storage (password protected)</div>
-        </div>
-
-        <div class="admin-bar">
-          <button class="small btn-pink" id="showOrdersBtn">View Saved Orders</button>
-          <button class="small btn-blue" id="downloadTxtBtn">Download TXT</button>
-          <button class="small btn-blue" id="downloadCsvBtn">Download CSV</button>
-          <button class="small" id="clearOrdersBtn">Clear Saved Orders</button>
-          <button class="small" id="setPassBtn" title="Set or change admin password">Set/Change Admin Password</button>
-        </div>
-
-        <div id="ordersArea" style="margin-top:12px; display:none;">
-          <div id="ordersCount" class="muted">No saved orders yet.</div>
-          <div id="ordersTableWrap" style="margin-top:8px; max-height:360px; overflow:auto;"></div>
-        </div>
-      </div>
-
     </div>
   </div>
+
+  <div id="cart">
+    <h3>Your Cart <span id="itemCount">0 items</span></h3>
+    <ul id="cart-items"><li>No items yet.</li></ul>
+    <strong>Total: Ksh <span id="total">0</span></strong>
+  </div>
+
+  <div style="margin-top:14px;">
+    <h3>Checkout</h3>
+    <input type="text" id="name" placeholder="Your name">
+    <input type="tel" id="phone" placeholder="Phone (07XXXXXXXX or 2547XXXXXXXX)">
+    <input type="text" id="location" placeholder="Pickup/Delivery address">
+    <button id="placeOrderBtn" class="btn-blue">Place Order (WhatsApp + Backend)</button>
+  </div>
+
+  <img src="pouring2.jpg" alt="Yogurt Pouring" style="width:100%; border-radius:10px; margin-top:12px;">
+
 </div>
 
-<footer style="text-align:center; padding:14px; margin-top:18px; background:var(--pink); color:#fff;">&copy; 2025 Yogurt Orders</footer>
+<footer>&copy; 2025 Yogurt Orders</footer>
 
 <script>
-/* -------------------------
-   Local admin + cart + WhatsApp
-   Admin protected by a simple password stored in localStorage (base64 encoded)
-   ------------------------- */
+const ownerNumber = "254759869176"; 
+const GS_ENDPOINT_URL = "PASTE_YOUR_WEB_APP_URL_HERE"; 
+const SECRET_TOKEN = "eze26974";
 
-const STORAGE_KEY = 'yogurtOrdersSaved_v1';
-const ADMIN_KEY = 'yogurtAdminPass_v1'; // stores base64(password)
-
-// cart
 let cart = [];
 let total = 0;
 
-/* ---------- local orders storage ---------- */
-function loadSavedOrders(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  }catch(e){ return []; }
-}
-function saveSavedOrders(arr){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-}
-
-/* ---------- admin password helpers ---------- */
-function hasAdminPass(){
-  return !!localStorage.getItem(ADMIN_KEY);
-}
-function setAdminPass(){
-  const newPass = prompt('Set new admin password (min 4 chars). Leave empty to cancel.');
-  if(!newPass) { alert('Password not changed.'); return; }
-  if(newPass.length < 4) { alert('Password must be at least 4 characters.'); return; }
-  // store base64 of password (not strong encryption, but prevents casual viewing)
-  try{
-    localStorage.setItem(ADMIN_KEY, btoa(newPass));
-    alert('Admin password set.');
-  }catch(e){
-    alert('Could not set password in this browser.');
-  }
-}
-function verifyAdminPass(){
-  // ensure a password exists
-  if(!hasAdminPass()){
-    if(confirm('No admin password set. Set one now?')){
-      setAdminPass();
-      // after setting, require entering it immediately
-      if(!hasAdminPass()) return false;
-    } else {
-      return false;
-    }
-  }
-  const attempt = prompt('Enter admin password:');
-  if(!attempt) return false;
-  try{
-    const stored = localStorage.getItem(ADMIN_KEY);
-    if(btoa(attempt) === stored) return true;
-    alert('Incorrect password.');
-    return false;
-  }catch(e){
-    alert('Verification error.');
-    return false;
-  }
-}
-
-/* ---------- cart functions ---------- */
 function addToCart(flavor, price, sizeText){
   cart.push({flavor, price, sizeText});
   total += price;
   updateCart();
 }
+
 function updateCart(){
   const list = document.getElementById('cart-items');
-  const totalSpan = document.getElementById('total');
   const count = document.getElementById('itemCount');
+  const totalSpan = document.getElementById('total');
   list.innerHTML = '';
-  if(cart.length === 0){
-    list.innerHTML = '<li class="muted">No items yet.</li>';
-  } else {
-    cart.forEach((it, idx) => {
-      const li = document.createElement('li');
-      li.innerHTML = `${it.flavor} (${it.sizeText}) - Ksh ${it.price} <button style="float:right" onclick="removeItem(${idx})">Remove</button>`;
-      list.appendChild(li);
-    });
-  }
-  totalSpan.textContent = total;
-  count.textContent = `${cart.length} item${cart.length !== 1 ? 's' : ''}`;
+  if(cart.length===0) list.innerHTML = '<li>No items yet.</li>';
+  else cart.forEach((it,idx)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`${it.flavor} (${it.sizeText}) - Ksh ${it.price} <button onclick="removeItem(${idx})">Remove</button>`;
+    list.appendChild(li);
+  });
+  count.textContent=`${cart.length} item${cart.length!==1?'s':''}`;
+  totalSpan.textContent=total;
 }
-function removeItem(index){
-  if(index < 0 || index >= cart.length) return;
-  total -= cart[index].price;
-  cart.splice(index,1);
+
+function removeItem(idx){
+  total -= cart[idx].price;
+  cart.splice(idx,1);
   updateCart();
 }
 
-/* ---------- place order ---------- */
-document.getElementById('placeOrderBtn').addEventListener('click', function(){
-  const name = document.getElementById('name').value.trim();
-  let phone = document.getElementById('phone').value.trim();
-  const location = document.getElementById('location').value.trim();
+document.getElementById('placeOrderBtn').addEventListener('click',()=>{
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const location=document.getElementById('location').value.trim();
+  if(!name || !phone || !location){ alert('Fill all fields'); return; }
+  if(cart.length===0){ alert('Cart empty'); return; }
 
-  if(!name){ alert('Please enter your name.'); return; }
-  if(!phone){ alert('Please enter your phone number.'); return; }
-  if(!location){ alert('Please enter your location.'); return; }
-  if(cart.length === 0){ alert('Your cart is empty.'); return; }
+  const normalizedPhone = phone.replace(/\s+/g,'');
+  const waPhone = normalizedPhone.startsWith('0') ? '254'+normalizedPhone.slice(1) : normalizedPhone;
 
-  const normalizedPhone = (p=>{
-    p = p.replace(/\s+/g,'');
-    if(/^0[0-9]{8,}$/.test(p)) return '254' + p.slice(1);
-    if(/^[0-9]{9,}$/.test(p) && p.startsWith('7')) return '254' + p;
-    return p;
-  })(phone);
+  // WhatsApp
+  let msg=`New Yogurt Order:%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(waPhone)}%0ALocation: ${encodeURIComponent(location)}%0AItems:%0A`;
+  cart.forEach(it => msg+=`- ${encodeURIComponent(it.flavor)} (${encodeURIComponent(it.sizeText)}): Ksh ${it.price}%0A`);
+  msg+=`%0ATotal: Ksh ${total}`;
+  window.open(`https://wa.me/${ownerNumber}?text=${msg}`,'_blank');
 
-  let msg = `New Yogurt Order:%0A`;
-  msg += `Name: ${encodeURIComponent(name)}%0A`;
-  msg += `Phone: ${encodeURIComponent(normalizedPhone)}%0A`;
-  msg += `Location: ${encodeURIComponent(location)}%0A%0A`;
-  msg += `Items:%0A`;
-  cart.forEach(it => {
-    msg += `- ${encodeURIComponent(it.flavor)} (${encodeURIComponent(it.sizeText)}) : Ksh ${it.price}%0A`;
-  });
-  msg += `%0ATotal: Ksh ${total}`;
+  // Backend
+  const orderData={token:SECRET_TOKEN,name,phone:waPhone,location,items:cart,total};
+  fetch(GS_ENDPOINT_URL,{
+    method:'POST',
+    body:JSON.stringify(orderData),
+    headers:{'Content-Type':'application/json'}
+  })
+  .then(r=>r.json())
+  .then(d=>{if(d.ok) console.log('Order saved'); else console.error(d.error);})
+  .catch(e=>console.error(e));
 
-  // owner number
-  const ownerNumber = "254759869176";
-  const waLink = `https://wa.me/${ownerNumber}?text=${msg}`;
-  window.open(waLink, '_blank');
-
-  // save local admin copy
-  const savedOrders = loadSavedOrders();
-  const orderObj = {
-    id: Date.now(),
-    timestamp: new Date().toISOString(),
-    name,
-    phone: normalizedPhone,
-    location,
-    items: cart.map(i => ({flavor:i.flavor, size:i.sizeText, price:i.price})),
-    total
-  };
-  savedOrders.unshift(orderObj);
-  saveSavedOrders(savedOrders);
-
-  cart = []; total = 0; updateCart();
-  document.getElementById('location').value = '';
-  alert('Order sent to WhatsApp and saved locally for admin.');
+  cart=[]; total=0; updateCart();
+  document.getElementById('location').value='';
+  alert('Order sent to WhatsApp & backend');
 });
-
-/* ---------- admin UI actions (protected) ---------- */
-const showOrdersBtn = document.getElementById('showOrdersBtn');
-const downloadTxtBtn = document.getElementById('downloadTxtBtn');
-const downloadCsvBtn = document.getElementById('downloadCsvBtn');
-const clearOrdersBtn = document.getElementById('clearOrdersBtn');
-const setPassBtn = document.getElementById('setPassBtn');
-const ordersArea = document.getElementById('ordersArea');
-const ordersTableWrap = document.getElementById('ordersTableWrap');
-const ordersCount = document.getElementById('ordersCount');
-
-showOrdersBtn.addEventListener('click', ()=>{
-  if(!verifyAdminPass()) return;
-  const isVisible = ordersArea.style.display !== 'none';
-  ordersArea.style.display = isVisible ? 'none' : 'block';
-  if(!isVisible) renderOrdersTable();
-});
-
-downloadTxtBtn.addEventListener('click', ()=>{
-  if(!verifyAdminPass()) return;
-  const orders = loadSavedOrders();
-  if(orders.length === 0){ alert('No saved orders to download.'); return; }
-  let txt = `Yogurt Orders Export - ${new Date().toLocaleString()}\n\n`;
-  orders.forEach(o => {
-    txt += `--- Order ${o.id} ---\n`;
-    txt += `Time: ${o.timestamp}\n`;
-    txt += `Name: ${o.name}\n`;
-    txt += `Phone: ${o.phone}\n`;
-    txt += `Location: ${o.location}\n`;
-    txt += `Items:\n`;
-    o.items.forEach(it => { txt += `  - ${it.flavor} ${it.size} : Ksh ${it.price}\n`; });
-    txt += `Total: Ksh ${o.total}\n\n`;
-  });
-  downloadFile(txt, `yogurt_orders_${Date.now()}.txt`, 'text/plain');
-});
-
-downloadCsvBtn.addEventListener('click', ()=>{
-  if(!verifyAdminPass()) return;
-  const orders = loadSavedOrders();
-  if(orders.length === 0){ alert('No saved orders to download.'); return; }
-  const lines = [];
-  lines.push(['id','timestamp','name','phone','location','items','total'].join(','));
-  orders.forEach(o => {
-    const itemsText = o.items.map(it => `${it.flavor} ${it.size} Ksh ${it.price}`).join(' | ');
-    const row = [o.id, o.timestamp, `"${o.name.replace(/"/g,'""')}"`, o.phone, `"${o.location.replace(/"/g,'""')}"`, `"${itemsText.replace(/"/g,'""')}"`, o.total];
-    lines.push(row.join(','));
-  });
-  const csv = lines.join('\n');
-  downloadFile(csv, `yogurt_orders_${Date.now()}.csv`, 'text/csv');
-});
-
-clearOrdersBtn.addEventListener('click', ()=>{
-  if(!verifyAdminPass()) return;
-  if(!confirm('Clear all saved orders from this browser? This cannot be undone.')) return;
-  localStorage.removeItem(STORAGE_KEY);
-  renderOrdersTable();
-  alert('Saved orders cleared.');
-});
-
-setPassBtn.addEventListener('click', ()=>{
-  // require current password if exists
-  if(hasAdminPass()){
-    if(!verifyAdminPass()) return;
-    setAdminPass();
-  } else {
-    setAdminPass();
-  }
-});
-
-// helper: render orders table
-function renderOrdersTable(){
-  const orders = loadSavedOrders();
-  ordersTableWrap.innerHTML = '';
-  if(orders.length === 0){
-    ordersCount.textContent = 'No saved orders yet.';
-    return;
-  }
-  ordersCount.textContent = `${orders.length} saved order${orders.length !== 1 ? 's' : ''}.`;
-  let html = '<table><thead><tr><th>Time</th><th>Name</th><th>Phone</th><th>Location</th><th>Items</th><th>Total (Ksh)</th></tr></thead><tbody>';
-  orders.forEach(o => {
-    const itemsText = o.items.map(it => `${it.flavor} ${it.size} Ksh ${it.price}`).join('<br>');
-    html += `<tr><td>${(new Date(o.timestamp)).toLocaleString()}</td><td>${escapeHtml(o.name)}</td><td>${escapeHtml(o.phone)}</td><td>${escapeHtml(o.location)}</td><td>${itemsText}</td><td>${o.total}</td></tr>`;
-  });
-  html += '</tbody></table>';
-  ordersTableWrap.innerHTML = html;
-}
-
-function escapeHtml(str){
-  if(!str) return '';
-  return String(str).replace(/[&<>"'`]/g, function (s) {
-    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;', '`':'&#96;'}[s]);
-  });
-}
-
-// utility: download blob
-function downloadFile(content, filename, mime){
-  const blob = new Blob([content], {type: mime});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
-/* ---------- init ---------- */
-renderOrdersTable();
-updateCart();
-
 </script>
 
 </body>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yogurt Orders - Admin</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f8faff;color:#222;}
+  header{background:#ff99cc;color:#fff;padding:18px;text-align:center;}
+  .container{max-width:900px;margin:18px auto;padding:12px;}
+  table{width:100%;border-collapse:collapse;margin-top:12px;}
+  th,td{border:1px solid #eee;padding:8px;text-align:left;}
+  th{background:#fafafa;}
+  .btn{padding:8px 12px;border:none;border-radius:6px;margin:2px;cursor:pointer;}
+  .btn-refresh{background:#99ccff;color:#fff;}
+  .btn-clear{background:#ff9999;color:#fff;}
+  h1,h2{margin:6px 0;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Yogurt Orders - Admin Panel</h1>
+</header>
+
+<div class="container">
+
+  <div style="margin-bottom:10px;">
+    <button class="btn btn-refresh" id="refreshBtn">Refresh Orders</button>
+  </div>
+
+  <div id="ordersArea">
+    <h2>Orders</h2>
+    <table id="ordersTable">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Location</th>
+          <th>Items</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="6">Loading orders...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+const GS_ENDPOINT_URL = "PASTE_YOUR_WEB_APP_URL_HERE"; 
+const SECRET_TOKEN = "eze26974";
+
+async function fetchOrders(){
+  try {
+    const res = await fetch(GS_ENDPOINT_URL+'?token='+SECRET_TOKEN);
+    const data = await res.json();
+    if(!data.ok){ console.error(data.error); return; }
+    const orders = data.orders;
+    const tbody = document.querySelector('#ordersTable tbody');
+    if(orders.length===0){ 
+      tbody.innerHTML='<tr><td colspan="6">No orders yet</td></tr>'; 
+      return;
+    }
+    tbody.innerHTML='';
+    orders.forEach(o=>{
+      const itemsText = o.items.map(it=>`${it.flavor} ${it.sizeText} Ksh ${it.price}`).join('<br>');
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${(new Date(o.timestamp)).toLocaleString()}</td>
+                    <td>${o.name}</td>
+                    <td>${o.phone}</td>
+                    <td>${o.location}</td>
+                    <td>${itemsText}</td>
+                    <td>${o.total}</td>`;
+      tbody.appendChild(tr);
+    });
+  } catch(e){ console.error(e); }
+}
+
+document.getElementById('refreshBtn').addEventListener('click',fetchOrders);
+
+// initial fetch
+fetchOrders();
+</script>
+
+</body>
+</html>
